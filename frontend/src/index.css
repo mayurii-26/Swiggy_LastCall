@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand tokens */
+  --color-brand: #FC8019;
+  --color-brand-hover: #E46D0D;
+  --color-brand-soft: #FFF4EA;
+  --color-brand-border: #FCD5B5;
+
+  /* Warm neutral surfaces */
+  --color-canvas: #FAF8F5;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F3F0EB;
+  --color-line: #E8E3DC;
+  --color-line-strong: #D6CFC5;
+
+  /* Typography */
+  --color-ink: #1F1D1A;
+  --color-ink-secondary: #5E5A54;
+  --color-ink-muted: #8A847C;
+
+  /* Fonts */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle horizontal scrollbar hiding for category strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
