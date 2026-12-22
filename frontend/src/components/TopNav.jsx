@@ -5,7 +5,6 @@ import { formatRupees } from '../utils/budget.js';
 
 const NAV_LINKS = [
   { id: 'home',    label: 'Home'    },
-  { id: 'planner', label: 'Planner' },
   { id: 'explore', label: 'Explore' },
   { id: 'wallet',  label: 'Wallet'  },
   { id: 'profile', label: 'Profile' },
