@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useLayoutEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Send, ShoppingCart, Sparkles, Mic, Clock, Leaf } from 'lucide-react';
 import { useApp } from '../context/AppContext.jsx';
 import { searchFood, addToCart, removeFromCart, placeFoodOrder } from '../services/foodService.js';
@@ -99,7 +99,16 @@ function parseQuery(text) {
   const priceMatch = lower.match(/(?:under|below|within|₹|rs\.?)\s*(\d+)/);
   const maxPrice = priceMatch ? parseInt(priceMatch[1]) : null;
   const veg = lower.includes('veg') && !lower.includes('non-veg') ? true : null;
-  const keywords = text.replace(/under|below|₹|rs\.?\d+/gi, '').trim();
+  const keywords = text.replace(/under|below|₹|rs\.?\s*\d+/gi, '').trim();
+
+  // Map canned suggestions that don't have an explicit price
+  if (!maxPrice) {
+    if (lower.includes('cheap breakfast') || lower.includes('breakfast')) return { maxPrice: 80,  veg, keywords: 'breakfast' };
+    if (lower.includes('quick snack')     || lower.includes('snack'))     return { maxPrice: 60,  veg, keywords: 'snack' };
+    if (lower.includes('something spicy') || lower.includes('spicy'))     return { maxPrice: 150, veg, keywords: 'spicy' };
+    if (lower.includes('veg'))                                             return { maxPrice: 150, veg: true, keywords };
+  }
+
   return { maxPrice, veg, keywords };
 }
 
@@ -273,30 +282,9 @@ export function PlannerScreen() {
   const messages  = state.chatMessages;
   const cartTotal = cart.reduce((s, i) => s + i.price * (i.quantity || 1), 0);
 
-  // Seed a welcome message with popular demo dishes on first open
-  useLayoutEffect(() => {
-    if (messages.length === 0) {
-      const popular = MOCK_DISHES.filter(d =>
-        state.user.foodPref === 'veg' ? d.veg : true
-      ).sort((a, b) => b.rating - a.rating).slice(0, 3);
-
-      dispatch({
-        type: 'ADD_CHAT_MESSAGE',
-        payload: {
-          role: 'bot',
-          text: `Hey ${state.user.name}! 👋 You have ${formatRupees(todayRemaining)} left today. Here are some top picks — or tell me what you're craving!`,
-          dishes: popular,
-          id: Date.now(),
-        },
-      });
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, loading]);
-
 
 
   const sendMessage = async (text) => {
@@ -320,14 +308,24 @@ export function PlannerScreen() {
         return;
       }
 
-      const topThree = dishes.slice(0, 3);
-      const minPrice = Math.min(...topThree.map((d) => d.price));
+      // Pick up to 5 results, sorted by rating
+      const top = dishes.sort((a, b) => b.rating - a.rating).slice(0, 5);
+
+      // Find unique restaurants among results
+      const restaurants = [...new Set(top.map(d => d.restaurant))];
+      const restText = restaurants.length === 1
+        ? `from ${restaurants[0]}`
+        : `across ${restaurants.length} restaurants: ${restaurants.join(', ')}`;
+
+      const minPrice = Math.min(...top.map(d => d.price));
+      const maxFound = Math.max(...top.map(d => d.price));
+
       dispatch({
         type: 'ADD_CHAT_MESSAGE',
         payload: {
           role: 'bot',
-          text: `Here are ${topThree.length} options that fit your budget. Cheapest starts at ${formatRupees(minPrice)}, leaving you ${formatRupees(todayRemaining - minPrice)} today.`,
-          dishes: topThree,
+          text: `Found ${top.length} options ${restText}. Prices range from ${formatRupees(minPrice)} to ${formatRupees(maxFound)} — all within your budget.`,
+          dishes: top,
           id: Date.now(),
         },
       });
