@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <defs>
+    <radialGradient id="bunT" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#f5c060"/>
+      <stop offset="100%" stop-color="#d48828"/>
+    </radialGradient>
+    <radialGradient id="bunB" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#e8b040"/>
+      <stop offset="100%" stop-color="#c88020"/>
+    </radialGradient>
+    <filter id="sh3">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="rgba(0,0,0,0.38)"/>
+    </filter>
+    <filter id="sh3s">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="rgba(0,0,0,0.2)"/>
+    </filter>
+  </defs>
+
+  <!-- Bottom bun -->
+  <path d="M55,255 Q55,285 160,290 Q265,285 265,255 L265,240 Q265,230 160,228 Q55,230 55,240Z"
+    fill="url(#bunB)" filter="url(#sh3)"/>
+  <ellipse cx="160" cy="240" rx="105" ry="14" fill="#d49030" opacity="0.6"/>
+
+  <!-- Sesame seeds on bottom bun -->
+  <ellipse cx="130" cy="232" rx="5" ry="2.5" fill="#f5e090" transform="rotate(20)" opacity="0.8"/>
+  <ellipse cx="175" cy="230" rx="5" ry="2.5" fill="#f5e090" transform="rotate(-15)" opacity="0.8"/>
+  <ellipse cx="145" cy="236" rx="4" ry="2" fill="#f5e090" opacity="0.7"/>
+
+  <!-- Lettuce frills -->
+  <path d="M68,232 Q80,218 95,228 Q110,214 125,226 Q140,210 155,224 Q170,210 185,226 Q200,214 215,228 Q230,218 245,228 Q255,222 262,230"
+    fill="#4a9e3a" opacity="0.9" stroke="#3a8e2a" stroke-width="1"/>
+  <path d="M72,236 Q84,224 98,232 Q113,220 127,230 Q142,217 156,228 Q171,217 185,229"
+    fill="#5aae4a" opacity="0.7"/>
+
+  <!-- Tomato slice -->
+  <ellipse cx="160" cy="225" rx="90" ry="12" fill="#e83030" opacity="0.85"/>
+  <ellipse cx="160" cy="225" rx="78" ry="10" fill="#f04040" opacity="0.5"/>
+  <!-- Tomato seeds -->
+  <ellipse cx="130" cy="225" rx="8" ry="3.5" fill="#d02020" opacity="0.6"/>
+  <ellipse cx="160" cy="223" rx="9" ry="3.5" fill="#d02020" opacity="0.5"/>
+  <ellipse cx="190" cy="225" rx="8" ry="3.5" fill="#d02020" opacity="0.6"/>
+
+  <!-- Cheese slice -->
+  <path d="M68,222 Q70,210 90,210 L240,210 Q255,210 255,222 Q255,228 160,230 Q65,228 68,222Z"
+    fill="#f5c020" opacity="0.95"/>
+  <!-- Cheese melt drips -->
+  <path d="M100,210 Q102,220 100,228" stroke="#e5b010" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
+  <path d="M230,210 Q232,218 228,226" stroke="#e5b010" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
+  <path d="M165,210 Q167,222 164,230" stroke="#e5b010" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.6"/>
+
+  <!-- Patty -->
+  <ellipse cx="160" cy="208" rx="96" ry="18" fill="#6b3010" filter="url(#sh3s)"/>
+  <ellipse cx="160" cy="204" rx="94" ry="16" fill="#7a3a14"/>
+  <!-- Grill marks -->
+  <path d="M100,200 Q140,196 180,200" stroke="#4a1e08" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.5"/>
+  <path d="M110,208 Q148,204 190,208" stroke="#4a1e08" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.5"/>
+
+  <!-- Sauce drips from patty -->
+  <path d="M118,196 Q116,186 120,178 Q122,170 118,162" stroke="#e83820" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
+  <path d="M205,194 Q207,184 203,175" stroke="#e83820" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.6"/>
+
+  <!-- Onion rings -->
+  <ellipse cx="160" cy="196" rx="88" ry="11" fill="none" stroke="#f8d060" stroke-width="4" opacity="0.7"/>
+  <ellipse cx="160" cy="196" rx="72" ry="9" fill="none" stroke="#f8d060" stroke-width="3" opacity="0.5"/>
+
+  <!-- Top bun -->
+  <path d="M64,180 Q60,130 160,118 Q260,130 256,180 Q255,195 160,198 Q65,195 64,180Z"
+    fill="url(#bunT)" filter="url(#sh3)"/>
+
+  <!-- Sesame seeds on top bun -->
+  <ellipse cx="140" cy="142" rx="6" ry="3" fill="#f8eed0" transform="rotate(-20,140,142)" opacity="0.9"/>
+  <ellipse cx="168" cy="135" rx="6" ry="3" fill="#f8eed0" transform="rotate(10,168,135)" opacity="0.9"/>
+  <ellipse cx="192" cy="143" rx="5.5" ry="2.8" fill="#f8eed0" transform="rotate(-15,192,143)" opacity="0.9"/>
+  <ellipse cx="155" cy="150" rx="5" ry="2.5" fill="#f8eed0" transform="rotate(25,155,150)" opacity="0.8"/>
+  <ellipse cx="180" cy="152" rx="5" ry="2.5" fill="#f8eed0" transform="rotate(-10,180,152)" opacity="0.8"/>
+  <ellipse cx="130" cy="155" rx="4.5" ry="2.2" fill="#f8eed0" transform="rotate(15)" opacity="0.75"/>
+
+  <!-- Shine on top bun -->
+  <ellipse cx="140" cy="135" rx="30" ry="18" fill="rgba(255,255,255,0.18)"/>
+
+  <!-- Price tag -->
+  <rect x="95" y="295" width="130" height="36" rx="18" fill="#FF5200"/>
+  <text x="160" y="318" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="14" font-weight="800" fill="white">Burger ₹149</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <radialGradient id="bg3" cx="60%" cy="40%" r="70%">
+    <stop offset="0%" stop-color="#1a2d10"/>
+    <stop offset="100%" stop-color="#0d150a"/>
+  </radialGradient>
+  <rect width="400" height="300" fill="url(#bg3)"/>
+  <ellipse cx="200" cy="175" rx="130" ry="108" fill="#f8f4ee" opacity="0.95"/>
+  <ellipse cx="200" cy="175" rx="118" ry="96" fill="#fffff8"/>
+  <!-- Idli sambar -->
+  <ellipse cx="175" cy="185" rx="32" ry="22" fill="#fffff0" stroke="#e8d8c0" stroke-width="2"/>
+  <ellipse cx="175" cy="183" rx="24" ry="16" fill="white"/>
+  <ellipse cx="225" cy="182" rx="32" ry="22" fill="#fffff0" stroke="#e8d8c0" stroke-width="2"/>
+  <ellipse cx="225" cy="180" rx="24" ry="16" fill="white"/>
+  <ellipse cx="200" cy="208" rx="30" ry="20" fill="#fffff0" stroke="#e8d8c0" stroke-width="2"/>
+  <ellipse cx="200" cy="206" rx="22" ry="14" fill="white"/>
+  <!-- Sambar pool -->
+  <ellipse cx="162" cy="210" rx="28" ry="22" fill="#c84810" opacity="0.85"/>
+  <circle cx="158" cy="207" r="5" fill="#2d8a2d" opacity="0.7"/>
+  <circle cx="168" cy="215" r="4" fill="#ff6030" opacity="0.8"/>
+  <!-- Chutney dots -->
+  <circle cx="230" cy="210" r="8" fill="#2d8a2d" opacity="0.9"/>
+  <circle cx="230" cy="210" r="4" fill="#5aae4a"/>
+  <rect x="0" y="0" width="400" height="80" fill="rgba(0,0,0,0.6)"/>
+  <text x="200" y="38" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="20" font-weight="800" fill="white">Idli Sambar</text>
+  <text x="200" y="62" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,0.65)">South Spice · 15–20 min</text>
+  <rect x="8" y="8" width="66" height="28" rx="14" fill="#1BA672"/>
+  <text x="41" y="27" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="12" font-weight="800" fill="white">⭐ 4.6</text>
+</svg>

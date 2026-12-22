@@ -204,12 +204,12 @@ export default function App() {
             message={`Expected API health endpoint at ${api.baseUrl}/api/health. Ensure the backend server is running and retry.`}
             onRetry={bootstrap}
           />
-          <div className="rounded-2xl border border-[#E8E3DC] bg-white p-4 text-xs text-[#5E5A54]">
-            <div className="mb-1.5 flex items-center gap-1.5 font-bold text-[#1F1D1A]">
+          <div className="rounded-2xl border border-[#EDE8E0] bg-white p-4 text-xs text-[#686B76] shadow-sm">
+            <div className="mb-1.5 flex items-center gap-1.5 font-bold text-[#1C1C1C]">
               <Terminal className="h-3.5 w-3.5 text-[#FC8019]" />
               Run backend locally:
             </div>
-            <code className="block rounded-xl bg-[#FAF8F5] border border-[#F0ECE6] p-3 font-mono text-[#1F1D1A]">
+            <code className="block rounded-xl bg-[#F8F4F0] border border-[#EDE8E0] p-3 font-mono text-[#1C1C1C]">
               cd backend && .venv\Scripts\Activate.ps1 && uvicorn app.main:app --reload --port 8000
             </code>
           </div>

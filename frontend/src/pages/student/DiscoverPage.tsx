@@ -2,13 +2,15 @@ import { useCallback, useEffect, useState } from 'react'
 import {
   ArrowRight,
   Clock,
-  Info,
   Leaf,
   Search,
   ShoppingBag,
   SlidersHorizontal,
   Sparkles,
   X,
+  Flame,
+  TrendingUp,
+  Star,
 } from 'lucide-react'
 import type { Listing, Order, Restaurant, StudentImpact, User } from '../../types'
 import { api } from '../../lib/api'
@@ -59,7 +61,6 @@ export function DiscoverPage({
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
-  // Filters
   const [search, setSearch] = useState(initialSearch)
   const [category, setCategory] = useState<string>('All')
   const [restaurantId, setRestaurantId] = useState<string>('')
@@ -68,12 +69,11 @@ export function DiscoverPage({
   const [deadlineMinutes, setDeadlineMinutes] = useState<string>('')
   const [availableNow, setAvailableNow] = useState(false)
   const [sort, setSort] = useState('discount')
-  const [showFilters, setShowFilters] = useState(true)
+  const [showFilters, setShowFilters] = useState(false)
 
   const [selectedListingId, setSelectedListingId] = useState<number | null>(null)
   const [, setTick] = useState(0)
 
-  // Keep countdown timers fresh every 30s
   useEffect(() => {
     const timer = setInterval(() => setTick((t) => t + 1), 30000)
     return () => clearInterval(timer)
@@ -111,11 +111,7 @@ export function DiscoverPage({
           search: search.trim() || undefined,
           sort,
         }),
-        api.getListings({
-          active_only: true,
-          featured_only: true,
-          sort: 'ending_soon',
-        }),
+        api.getListings({ active_only: true, featured_only: true, sort: 'ending_soon' }),
         api.getStudentImpact(currentUser.id),
       ])
       setListings(lData)
@@ -126,17 +122,7 @@ export function DiscoverPage({
     } finally {
       setLoading(false)
     }
-  }, [
-    category,
-    restaurantId,
-    dietFilter,
-    priceRangeId,
-    deadlineMinutes,
-    availableNow,
-    search,
-    sort,
-    currentUser.id,
-  ])
+  }, [category, restaurantId, dietFilter, priceRangeId, deadlineMinutes, availableNow, search, sort, currentUser.id])
 
   useEffect(() => {
     loadMarketplace()
@@ -166,361 +152,425 @@ export function DiscoverPage({
   const firstName = currentUser.name.split(' ')[0]
 
   return (
-    <div className="space-y-8">
-      {/* Subtle Campus Feed Notice */}
-      <div className="flex items-center gap-2 rounded-xl border border-[#EFECE6] bg-white/80 px-3.5 py-2 text-[11px] text-[#8A847C]">
-        <Info className="h-3.5 w-3.5 shrink-0 text-[#FC8019]" />
-        <p>
-          Showing seeded sample campus listings. Payments at checkout are simulated with no real charge.
-        </p>
-      </div>
+    <div className="space-y-0">
+      {/* ── HERO SECTION ─────────────────────────────────────── */}
+      <section className="hero-gradient -mx-4 -mt-6 mb-6 px-4 py-10 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 xl:rounded-3xl xl:mx-0 xl:mb-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid items-center gap-8 lg:grid-cols-2">
+            {/* Left: Text + Search */}
+            <div className="space-y-5">
+              {/* Campus badge */}
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#FCD5B5] bg-white px-3.5 py-1.5 shadow-sm">
+                <span className="urgency-dot h-2 w-2 rounded-full bg-[#FC8019]" />
+                <span className="text-xs font-bold text-[#C25900]">{campus.name}</span>
+              </div>
 
-      {/* Welcome Section + Selected Campus */}
-      <section className="overflow-hidden rounded-3xl border border-[#E8E3DC] bg-white">
-        <div className="grid items-stretch lg:grid-cols-12">
-          <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7 lg:p-9">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FCD5B5] bg-[#FFF4EA] px-3 py-1 text-xs font-semibold text-[#C25900]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FC8019]" />
-                {campus.name}
-              </span>
-              <h1 className="mt-4 font-display text-3xl font-extrabold leading-[1.12] tracking-tight text-[#1F1D1A] sm:text-4xl">
-                Hey {firstName}, rescue fresh meals near campus tonight.
-              </h1>
-              <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#5E5A54]">
-                Discover freshly prepared surplus meals from nearby campus kitchens at up to 66% off. Available strictly during each kitchen’s closing collection window.
-              </p>
+              <div>
+                <h1 className="font-display text-4xl font-black leading-[1.08] tracking-tight text-[#1C1C1C] sm:text-5xl">
+                  Hey {firstName}, <br />
+                  <span className="text-[#FC8019]">rescue fresh meals</span>
+                  <br />near campus tonight.
+                </h1>
+                <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-[#686B76]">
+                  Freshly prepared surplus meals from campus kitchens at up to <strong className="text-[#1C1C1C]">66% off</strong>. Available only during each kitchen's closing window.
+                </p>
+              </div>
 
-              {/* Prominent Welcome Search Bar */}
+              {/* Hero search bar */}
               <form
                 onSubmit={(e) => {
                   e.preventDefault()
                   document.getElementById('available-meals')?.scrollIntoView({ behavior: 'smooth' })
                 }}
-                className="mt-5 flex flex-col gap-2 sm:flex-row"
+                className="flex gap-2"
               >
                 <div className="relative flex-1">
-                  <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A847C]" />
+                  <Search className="absolute left-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-[#93959F]" />
                   <input
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search biryani, bakery boxes, chai, or restaurant..."
-                    className="h-11 w-full rounded-xl border border-[#E8E3DC] bg-[#FAF8F5] pl-10 pr-9 text-sm text-[#1F1D1A] placeholder-[#8A847C] outline-none transition focus:border-[#FC8019] focus:bg-white"
+                    placeholder="Search biryani, bakery boxes, chai…"
+                    className="h-12 w-full rounded-2xl border border-[#E9E2D8] bg-white pl-11 pr-10 text-[14px] text-[#1C1C1C] placeholder-[#93959F] shadow-sm transition focus:border-[#FC8019] focus:shadow-[0_0_0_3px_rgba(252,128,25,0.15)]"
                   />
                   {search && (
                     <button
                       type="button"
                       onClick={() => setSearch('')}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8A847C] hover:text-[#1F1D1A]"
-                      aria-label="Clear search"
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-[#93959F] hover:bg-[#F3EEE9] hover:text-[#1C1C1C]"
                     >
                       <X className="h-4 w-4" />
                     </button>
                   )}
                 </div>
-                <Button
+                <button
                   type="submit"
-                  size="lg"
-                  rightIcon={<ArrowRight className="h-4 w-4" />}
+                  className="inline-flex h-12 items-center gap-2 rounded-2xl bg-[#FC8019] px-5 text-[14px] font-bold text-white shadow-[0_4px_14px_rgba(252,128,25,0.4)] transition hover:bg-[#E06D0C] hover:shadow-[0_6px_18px_rgba(252,128,25,0.48)] active:scale-[0.98]"
                 >
-                  Explore Drops
-                </Button>
+                  Search
+                  <ArrowRight className="h-4 w-4" />
+                </button>
               </form>
-            </div>
 
-            {/* Personal Impact Strip */}
-            <div className="mt-7 grid grid-cols-3 gap-4 border-t border-[#F0ECE6] pt-4">
-              <div>
-                <p className="font-display text-xl font-bold text-[#1F1D1A] tabular-nums">
-                  {impact?.meals_rescued ?? 0}
-                </p>
-                <p className="text-xs font-medium text-[#8A847C]">Meals rescued</p>
-              </div>
-              <div>
-                <p className="font-display text-xl font-bold text-[#1F1D1A] tabular-nums">
-                  {formatINR(impact?.total_saved ?? 0)}
-                </p>
-                <p className="text-xs font-medium text-[#8A847C]">Total saved</p>
-              </div>
-              <div>
-                <p className="inline-flex items-center gap-1 font-display text-xl font-bold text-[#15803D] tabular-nums">
-                  <Leaf className="h-4 w-4" />
-                  {(impact?.co2_saved_kg ?? 0).toFixed(1)} kg
-                </p>
-                <p className="text-xs font-medium text-[#8A847C]">CO₂e avoided</p>
+              {/* Quick filter chips */}
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { label: '🥗 Veg Only', action: () => setDietFilter('veg') },
+                  { label: '⚡ Available Now', action: () => setAvailableNow(true) },
+                  { label: '💰 Under ₹60', action: () => setPriceRangeId('under60') },
+                  { label: '🔥 Best Discount', action: () => setSort('discount') },
+                ].map((chip) => (
+                  <button
+                    key={chip.label}
+                    onClick={chip.action}
+                    className="rounded-full border border-[#E9E2D8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1C1C1C] shadow-sm transition hover:border-[#FC8019]/50 hover:bg-[#FFF4EA] hover:text-[#C25900] cursor-pointer"
+                  >
+                    {chip.label}
+                  </button>
+                ))}
               </div>
             </div>
-          </div>
 
-          <div className="relative min-h-[220px] lg:col-span-5">
-            <FoodImage
-              src={HERO_FOOD_IMAGE}
-              alt="Fresh campus surplus meal spread"
-              className="h-full w-full"
-            />
-            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl border border-[#E8E3DC] bg-white/95 px-4 py-3 shadow-sm">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#FC8019]">
-                  Active Collection Windows
-                </p>
-                <p className="text-sm font-bold text-[#1F1D1A]">Pickup only • 20:30 – 00:45</p>
-              </div>
-              <button
-                onClick={() => onNavigate('reservations')}
-                className="rounded-lg bg-[#FFF4EA] border border-[#FCD5B5] px-2.5 py-1 text-xs font-bold text-[#C25900] hover:bg-[#FFE9D6] cursor-pointer"
-              >
-                {impact?.active_reservations ?? 0} Active
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured LastCall Deals (live from backend featured_only=true) */}
-      {featured.length > 0 && activeFilterCount === 0 && !loading && (
-        <section className="space-y-4">
-          <div className="flex items-end justify-between gap-3">
-            <div>
-              <p className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.08em] text-[#FC8019]">
-                <Sparkles className="h-3.5 w-3.5" />
-                Top Picks Tonight
-              </p>
-              <h2 className="mt-0.5 font-display text-xl font-bold text-[#1F1D1A] sm:text-2xl">
-                Featured LastCall Deals
-              </h2>
-            </div>
-            <p className="hidden text-xs font-medium text-[#8A847C] sm:block">
-              Click any meal for ingredients, allergens & collection details
-            </p>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {featured.slice(0, 4).map((item) => (
-              <DealCard
-                key={item.id}
-                listing={item}
-                featured
-                onSelect={(l) => setSelectedListingId(l.id)}
-              />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Food Category Visual Rail */}
-      <section className="space-y-3">
-        <h2 className="font-display text-lg font-bold text-[#1F1D1A]">Browse by category</h2>
-        <div className="no-scrollbar flex gap-3 overflow-x-auto pb-1">
-          {CATEGORIES.map((cat) => {
-            const active = category === cat
-            return (
-              <button
-                key={cat}
-                onClick={() => setCategory(cat)}
-                className={`flex shrink-0 items-center gap-2.5 rounded-2xl border px-2.5 py-2 pr-4 transition cursor-pointer ${
-                  active
-                    ? 'border-[#FC8019] bg-[#FFF4EA]'
-                    : 'border-[#E8E3DC] bg-white hover:border-[#D6CFC5]'
-                }`}
-              >
+            {/* Right: Hero image + impact stats */}
+            <div className="relative hidden lg:block">
+              <div className="relative overflow-hidden rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.15)]">
                 <FoodImage
-                  src={CATEGORY_IMAGES[cat]}
-                  alt={cat}
-                  className="h-9 w-9 shrink-0 rounded-xl"
+                  src={HERO_FOOD_IMAGE}
+                  alt="Fresh campus surplus meal spread"
+                  className="h-72 w-full object-cover"
                 />
-                <span
-                  className={`text-xs font-semibold whitespace-nowrap ${
-                    active ? 'text-[#C25900]' : 'text-[#1F1D1A]'
-                  }`}
-                >
-                  {cat}
-                </span>
-              </button>
-            )
-          })}
-        </div>
-      </section>
+                <div className="absolute inset-0 photo-scrim" />
 
-      {/* Available Meals Near Campus + Full Filter Panel */}
-      <section id="available-meals" className="scroll-mt-20 space-y-5">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="font-display text-xl font-bold text-[#1F1D1A] sm:text-2xl">
-              Available Meals
-            </h2>
-            <p className="mt-0.5 text-xs font-medium text-[#5E5A54]">
-              {loading
-                ? 'Refreshing live inventory...'
-                : `${listings.length} active, non-expired meal${listings.length === 1 ? '' : 's'} • Pickup only during stated windows`}
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setShowFilters((f) => !f)}
-              leftIcon={<SlidersHorizontal className="h-3.5 w-3.5" />}
-            >
-              Filters {activeFilterCount > 0 ? `(${activeFilterCount})` : ''}
-            </Button>
-            <select
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}
-              className="h-8 rounded-lg border border-[#E8E3DC] bg-white px-2.5 text-xs font-semibold text-[#1F1D1A] outline-none focus:border-[#FC8019]"
-              aria-label="Sort meals"
-            >
-              <option value="discount">Highest Discount</option>
-              <option value="ending_soon">Ending Soonest</option>
-              <option value="price_asc">Price: Low to High</option>
-              <option value="price_desc">Price: High to Low</option>
-              <option value="newest">Newest Drops</option>
-            </select>
-          </div>
-        </div>
-
-        {showFilters && (
-          <Card padding="sm" className="space-y-3">
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {/* Restaurant Filter */}
-              <div>
-                <label className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8A847C]">
-                  Restaurant
-                </label>
-                <select
-                  value={restaurantId}
-                  onChange={(e) => setRestaurantId(e.target.value)}
-                  className="h-9.5 w-full rounded-xl border border-[#E8E3DC] bg-[#FAF8F5] px-3 text-xs font-semibold text-[#1F1D1A] outline-none focus:border-[#FC8019] focus:bg-white"
-                >
-                  <option value="">All Restaurants</option>
-                  {restaurants.map((r) => (
-                    <option key={r.id} value={r.id}>
-                      {r.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Price Range Filter */}
-              <div>
-                <label className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8A847C]">
-                  Price Range
-                </label>
-                <select
-                  value={priceRangeId}
-                  onChange={(e) => setPriceRangeId(e.target.value)}
-                  className="h-9.5 w-full rounded-xl border border-[#E8E3DC] bg-[#FAF8F5] px-3 text-xs font-semibold text-[#1F1D1A] outline-none focus:border-[#FC8019] focus:bg-white"
-                >
-                  {PRICE_RANGES.map((pr) => (
-                    <option key={pr.id} value={pr.id}>
-                      {pr.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Pickup Deadline Filter */}
-              <div>
-                <label className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8A847C]">
-                  Pickup Deadline
-                </label>
-                <select
-                  value={deadlineMinutes}
-                  onChange={(e) => setDeadlineMinutes(e.target.value)}
-                  className="h-9.5 w-full rounded-xl border border-[#E8E3DC] bg-[#FAF8F5] px-3 text-xs font-semibold text-[#1F1D1A] outline-none focus:border-[#FC8019] focus:bg-white"
-                >
-                  {DEADLINE_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Veg / Non-Veg Filter */}
-              <div>
-                <label className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8A847C]">
-                  Dietary Preference
-                </label>
-                <div className="grid h-9.5 grid-cols-3 rounded-xl border border-[#E8E3DC] bg-[#F3F0EB] p-0.5 text-xs font-semibold">
-                  {(
-                    [
-                      ['all', 'All'],
-                      ['veg', 'Veg'],
-                      ['nonveg', 'Non-Veg'],
-                    ] as const
-                  ).map(([val, label]) => (
-                    <button
-                      key={val}
-                      onClick={() => setDietFilter(val)}
-                      className={`rounded-[9px] transition cursor-pointer ${
-                        dietFilter === val
-                          ? 'bg-white text-[#1F1D1A] shadow-xs'
-                          : 'text-[#5E5A54] hover:text-[#1F1D1A]'
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  ))}
+                {/* Floating info card */}
+                <div className="absolute bottom-4 left-4 right-4">
+                  <div className="rounded-2xl bg-white/95 backdrop-blur-sm p-3.5 shadow-lg border border-white/60">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#FC8019]">
+                          Active Collection Windows
+                        </p>
+                        <p className="mt-0.5 text-sm font-bold text-[#1C1C1C]">
+                          Pickup only · 20:30 – 00:45
+                        </p>
+                      </div>
+                      <button
+                        onClick={() => onNavigate('reservations')}
+                        className="rounded-xl bg-[#FC8019] px-3 py-1.5 text-xs font-bold text-white shadow hover:bg-[#E06D0C] transition cursor-pointer"
+                      >
+                        {impact?.active_reservations ?? 0} Active
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#F0ECE6] pt-2.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  onClick={() => setAvailableNow((v) => !v)}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition cursor-pointer ${
-                    availableNow
-                      ? 'border-[#BBF7D0] bg-[#ECFDF3] text-[#15803D]'
-                      : 'border-[#E8E3DC] bg-white text-[#5E5A54] hover:border-[#D6CFC5]'
-                  }`}
-                >
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${
-                      availableNow ? 'bg-[#15803D]' : 'bg-[#A8A095]'
-                    }`}
-                  />
-                  Available Now
-                </button>
-                <span className="inline-flex items-center gap-1 text-[11px] text-[#8A847C]">
-                  <Clock className="h-3 w-3" />
-                  Expired & sold-out listings are automatically hidden
-                </span>
+              {/* Floating stat badges */}
+              <div className="absolute -right-4 top-6 rounded-2xl bg-white px-3.5 py-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.12)] border border-[#F0EBE4]">
+                <p className="font-display text-xl font-black text-[#FC8019] tabular-nums">
+                  {listings.length || '—'}
+                </p>
+                <p className="text-[11px] font-semibold text-[#686B76]">Active drops</p>
               </div>
-
-              {activeFilterCount > 0 && (
-                <Button variant="ghost" size="sm" onClick={resetFilters}>
-                  Reset all filters
-                </Button>
-              )}
+              <div className="absolute -left-4 top-1/2 -translate-y-1/2 rounded-2xl bg-white px-3.5 py-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.12)] border border-[#F0EBE4]">
+                <p className="font-display text-xl font-black text-[#0F8A65] tabular-nums">
+                  {formatINR(impact?.total_saved ?? 0)}
+                </p>
+                <p className="text-[11px] font-semibold text-[#686B76]">You've saved</p>
+              </div>
             </div>
-          </Card>
-        )}
+          </div>
 
-        {error ? (
-          <ErrorState message={error} onRetry={loadMarketplace} />
-        ) : loading ? (
-          <SkeletonGrid count={6} />
-        ) : listings.length === 0 ? (
-          <EmptyState
-            icon={<ShoppingBag className="h-6 w-6" />}
-            title="No matching surplus meals available"
-            description="Try adjusting your price range, pickup deadline, or restaurant filter to see other active drops."
-            actionLabel="Reset all filters"
-            onAction={resetFilters}
-          />
-        ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {listings.map((item) => (
-              <DealCard
-                key={item.id}
-                listing={item}
-                onSelect={(l) => setSelectedListingId(l.id)}
-              />
+          {/* Impact strip — full width, below hero content */}
+          <div className="mt-8 grid grid-cols-3 gap-4 rounded-2xl bg-white/80 border border-white/80 p-5 shadow-sm backdrop-blur-sm">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF4EA]">
+                <ShoppingBag className="h-5 w-5 text-[#FC8019]" />
+              </div>
+              <div>
+                <p className="font-display text-xl font-black text-[#1C1C1C] tabular-nums">
+                  {impact?.meals_rescued ?? 0}
+                </p>
+                <p className="text-xs font-semibold text-[#686B76]">Meals rescued</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF4EA]">
+                <TrendingUp className="h-5 w-5 text-[#FC8019]" />
+              </div>
+              <div>
+                <p className="font-display text-xl font-black text-[#1C1C1C] tabular-nums">
+                  {formatINR(impact?.total_saved ?? 0)}
+                </p>
+                <p className="text-xs font-semibold text-[#686B76]">Total saved</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ECFDF3]">
+                <Leaf className="h-5 w-5 text-[#0F8A65]" />
+              </div>
+              <div>
+                <p className="font-display text-xl font-black text-[#0F8A65] tabular-nums">
+                  {(impact?.co2_saved_kg ?? 0).toFixed(1)} kg
+                </p>
+                <p className="text-xs font-semibold text-[#686B76]">CO₂e avoided</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── TRUST BADGES ─────────────────────────────────────── */}
+      <div className="trust-strip -mx-4 px-4 py-3 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="no-scrollbar flex items-center gap-6 overflow-x-auto">
+            {[
+              { icon: '🌱', label: 'Zero food waste' },
+              { icon: '⚡', label: 'Real-time inventory' },
+              { icon: '🔒', label: 'Secure pickup pass' },
+              { icon: '💸', label: 'Up to 66% off' },
+              { icon: '📍', label: 'Campus kitchens only' },
+              { icon: '♻️', label: 'CO₂ impact tracked' },
+            ].map((badge) => (
+              <div key={badge.label} className="flex shrink-0 items-center gap-1.5 text-[12px] font-semibold text-[#686B76]">
+                <span>{badge.icon}</span>
+                <span>{badge.label}</span>
+              </div>
             ))}
           </div>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-7xl space-y-10 pt-8">
+
+        {/* ── FEATURED DEALS ─────────────────────────────────── */}
+        {featured.length > 0 && activeFilterCount === 0 && !loading && (
+          <section className="space-y-5 fade-in">
+            <div className="flex items-end justify-between gap-3">
+              <div>
+                <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.1em] text-[#FC8019]">
+                  <Flame className="h-3.5 w-3.5" />
+                  Tonight's Best
+                </p>
+                <h2 className="mt-0.5 section-title">Featured LastCall Deals</h2>
+              </div>
+              <button
+                onClick={() => document.getElementById('available-meals')?.scrollIntoView({ behavior: 'smooth' })}
+                className="hidden shrink-0 items-center gap-1 text-xs font-bold text-[#FC8019] hover:underline sm:flex cursor-pointer"
+              >
+                See all <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {featured.slice(0, 4).map((item) => (
+                <DealCard
+                  key={item.id}
+                  listing={item}
+                  featured
+                  onSelect={(l) => setSelectedListingId(l.id)}
+                />
+              ))}
+            </div>
+          </section>
         )}
-      </section>
+
+        {/* ── CATEGORY RAIL ──────────────────────────────────── */}
+        <section className="space-y-4">
+          <h2 className="section-title">What's available tonight</h2>
+          <div className="no-scrollbar flex gap-5 overflow-x-auto pb-2 pt-1">
+            {CATEGORIES.map((cat) => {
+              const active = category === cat
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setCategory(cat)}
+                  className="cat-pill group"
+                >
+                  <div className={`cat-pill-img ${active ? 'active shadow-[0_4px_12px_rgba(252,128,25,0.28)]' : 'group-hover:border-[#FC8019]/40'}`}>
+                    <FoodImage src={CATEGORY_IMAGES[cat]} alt={cat} className="h-full w-full" />
+                  </div>
+                  <span className={`cat-pill-label ${active ? 'text-[#FC8019] font-bold' : ''}`}>
+                    {cat}
+                  </span>
+                  {active && (
+                    <span className="h-1 w-1 rounded-full bg-[#FC8019]" />
+                  )}
+                </button>
+              )
+            })}
+          </div>
+        </section>
+
+        {/* ── AVAILABLE MEALS ─────────────────────────────────── */}
+        <section id="available-meals" className="scroll-mt-24 space-y-5">
+          {/* Section header */}
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.1em] text-[#FC8019]">
+                <Star className="h-3.5 w-3.5" />
+                {campus.shortName}
+              </p>
+              <h2 className="mt-0.5 section-title">Available Meals</h2>
+              <p className="mt-1 text-[13px] font-medium text-[#686B76]">
+                {loading
+                  ? 'Refreshing live inventory…'
+                  : `${listings.length} active surplus meal${listings.length === 1 ? '' : 's'} · Pickup only during stated windows`}
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setShowFilters((f) => !f)}
+                className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-3.5 text-xs font-semibold transition cursor-pointer ${
+                  showFilters || activeFilterCount > 0
+                    ? 'border-[#FC8019] bg-[#FFF4EA] text-[#C25900]'
+                    : 'border-[#E9E2D8] bg-white text-[#686B76] hover:bg-[#F8F4F0]'
+                }`}
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" />
+                Filters {activeFilterCount > 0 ? `(${activeFilterCount})` : ''}
+              </button>
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+                className="h-9 rounded-xl border border-[#E9E2D8] bg-white px-3 text-xs font-semibold text-[#1C1C1C] outline-none transition hover:border-[#FC8019]/40 cursor-pointer"
+              >
+                <option value="discount">Best Discount</option>
+                <option value="ending_soon">Ending Soonest</option>
+                <option value="price_asc">Price: Low → High</option>
+                <option value="price_desc">Price: High → Low</option>
+                <option value="newest">Newest Drops</option>
+              </select>
+            </div>
+          </div>
+
+          {/* Filter panel */}
+          {showFilters && (
+            <Card padding="sm" className="shadow-sm fade-in">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div>
+                  <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.07em] text-[#93959F]">
+                    Restaurant
+                  </label>
+                  <select
+                    value={restaurantId}
+                    onChange={(e) => setRestaurantId(e.target.value)}
+                    className="h-10 w-full rounded-xl border border-[#E9E2D8] bg-[#F8F4F0] px-3 text-xs font-semibold text-[#1C1C1C] outline-none transition focus:border-[#FC8019] focus:bg-white cursor-pointer"
+                  >
+                    <option value="">All Restaurants</option>
+                    {restaurants.map((r) => (
+                      <option key={r.id} value={r.id}>{r.name}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.07em] text-[#93959F]">
+                    Price Range
+                  </label>
+                  <select
+                    value={priceRangeId}
+                    onChange={(e) => setPriceRangeId(e.target.value)}
+                    className="h-10 w-full rounded-xl border border-[#E9E2D8] bg-[#F8F4F0] px-3 text-xs font-semibold text-[#1C1C1C] outline-none transition focus:border-[#FC8019] focus:bg-white cursor-pointer"
+                  >
+                    {PRICE_RANGES.map((pr) => (
+                      <option key={pr.id} value={pr.id}>{pr.label}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.07em] text-[#93959F]">
+                    Pickup Deadline
+                  </label>
+                  <select
+                    value={deadlineMinutes}
+                    onChange={(e) => setDeadlineMinutes(e.target.value)}
+                    className="h-10 w-full rounded-xl border border-[#E9E2D8] bg-[#F8F4F0] px-3 text-xs font-semibold text-[#1C1C1C] outline-none transition focus:border-[#FC8019] focus:bg-white cursor-pointer"
+                  >
+                    {DEADLINE_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>{opt.label}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.07em] text-[#93959F]">
+                    Dietary
+                  </label>
+                  <div className="grid h-10 grid-cols-3 rounded-xl border border-[#E9E2D8] bg-[#F8F4F0] p-0.5 text-xs font-bold">
+                    {([['all', 'All'], ['veg', '🥗 Veg'], ['nonveg', '🍖 Non-Veg']] as const).map(([val, label]) => (
+                      <button
+                        key={val}
+                        onClick={() => setDietFilter(val)}
+                        className={`rounded-[9px] transition cursor-pointer text-[11px] ${
+                          dietFilter === val
+                            ? 'bg-white text-[#1C1C1C] shadow-sm'
+                            : 'text-[#686B76] hover:text-[#1C1C1C]'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#F0EBE4] pt-3 mt-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    onClick={() => setAvailableNow((v) => !v)}
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+                      availableNow
+                        ? 'border-[#BDECD5] bg-[#ECFDF3] text-[#0F8A65]'
+                        : 'border-[#E9E2D8] bg-white text-[#686B76] hover:border-[#FC8019]/30'
+                    }`}
+                  >
+                    <span className={`h-1.5 w-1.5 rounded-full ${availableNow ? 'bg-[#0F8A65] urgency-dot' : 'bg-[#93959F]'}`} />
+                    Available Now Only
+                  </button>
+                  <span className="inline-flex items-center gap-1 text-[11px] text-[#93959F]">
+                    <Clock className="h-3 w-3" />
+                    Expired & sold-out listings are hidden automatically
+                  </span>
+                </div>
+                {activeFilterCount > 0 && (
+                  <button
+                    onClick={resetFilters}
+                    className="text-xs font-bold text-[#FC8019] hover:underline cursor-pointer"
+                  >
+                    Reset all filters
+                  </button>
+                )}
+              </div>
+            </Card>
+          )}
+
+          {/* Results */}
+          {error ? (
+            <ErrorState message={error} onRetry={loadMarketplace} />
+          ) : loading ? (
+            <SkeletonGrid count={6} />
+          ) : listings.length === 0 ? (
+            <EmptyState
+              icon={<ShoppingBag className="h-6 w-6" />}
+              title="No matching surplus meals available"
+              description="Try adjusting your filters, or check back closer to closing time when kitchens publish new drops."
+              actionLabel="Reset all filters"
+              onAction={resetFilters}
+            />
+          ) : (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 fade-in">
+              {listings.map((item) => (
+                <DealCard
+                  key={item.id}
+                  listing={item}
+                  onSelect={(l) => setSelectedListingId(l.id)}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+
+      </div>
 
       {selectedListingId !== null && (
         <MealDetailModal

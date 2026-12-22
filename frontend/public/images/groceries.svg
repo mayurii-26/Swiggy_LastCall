@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <filter id="shg">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="rgba(0,0,0,0.3)"/>
+    </filter>
+  </defs>
+
+  <!-- Grocery bag -->
+  <path d="M100,160 L80,340 L320,340 L300,160 Z" fill="#2d6e2d" filter="url(#shg)"/>
+  <path d="M100,160 L300,160" stroke="#1a4e1a" stroke-width="3"/>
+  <!-- Bag fold lines -->
+  <path d="M120,180 L110,330" stroke="#1a4e1a" stroke-width="2" opacity="0.4"/>
+  <path d="M280,180 L290,330" stroke="#1a4e1a" stroke-width="2" opacity="0.4"/>
+  <!-- Bag handles -->
+  <path d="M148,160 Q148,110 200,105 Q252,110 252,160" fill="none" stroke="#2d6e2d" stroke-width="12" stroke-linecap="round" filter="url(#shg)"/>
+  <path d="M148,160 Q148,110 200,105 Q252,110 252,160" fill="none" stroke="#3d8e3d" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Broccoli -->
+  <circle cx="180" cy="130" r="28" fill="#2d8a2d" filter="url(#shg)"/>
+  <circle cx="162" cy="120" r="18" fill="#38a038"/>
+  <circle cx="198" cy="118" r="20" fill="#32962c"/>
+  <circle cx="180" cy="108" r="16" fill="#42b042"/>
+  <!-- Broccoli stem -->
+  <rect x="175" y="152" width="10" height="20" rx="4" fill="#4a7a30"/>
+
+  <!-- Tomatoes -->
+  <circle cx="275" cy="145" r="30" fill="#e83030" filter="url(#shg)"/>
+  <circle cx="265" cy="135" r="8" fill="#f04040" opacity="0.5"/>
+  <!-- Tomato stem -->
+  <path d="M275,115 Q272,105 268,100" stroke="#2d6e2d" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <ellipse cx="272" cy="100" rx="8" ry="5" fill="#2d6e2d" transform="rotate(-20,272,100)"/>
+
+  <!-- Carrot -->
+  <path d="M128,100 Q118,145 115,165" stroke="#e87820" stroke-width="16" stroke-linecap="round" fill="none" filter="url(#shg)"/>
+  <path d="M125,100 Q122,88 118,80" stroke="#2d8a2d" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M130,98 Q128,86 125,78" stroke="#2d8a2d" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M135,100 Q134,88 132,80" stroke="#2d8a2d" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <!-- Carrot horizontal lines -->
+  <path d="M122,118 Q128,116 128,118" stroke="#c86010" stroke-width="1.5" fill="none" opacity="0.6"/>
+  <path d="M120,130 Q127,128 127,130" stroke="#c86010" stroke-width="1.5" fill="none" opacity="0.6"/>
+  <path d="M118,142 Q126,140 126,142" stroke="#c86010" stroke-width="1.5" fill="none" opacity="0.5"/>
+
+  <!-- Eggs in bag -->
+  <ellipse cx="175" cy="260" rx="22" ry="26" fill="#f8f0d8" stroke="#e8d8b8" stroke-width="1.5" filter="url(#shg)"/>
+  <ellipse cx="175" cy="255" rx="12" ry="10" fill="rgba(255,255,255,0.4)"/>
+  <ellipse cx="220" cy="258" rx="22" ry="26" fill="#f8f0d8" stroke="#e8d8b8" stroke-width="1.5" filter="url(#shg)"/>
+
+  <!-- Bread loaf -->
+  <path d="M110,280 Q110,250 150,245 Q190,245 190,270 L188,310 L112,310 Z"
+    fill="#e8b040" stroke="#c89020" stroke-width="2" filter="url(#shg)"/>
+  <path d="M112,270 Q150,255 188,270" stroke="#c89020" stroke-width="1.5" fill="none" opacity="0.6"/>
+  <!-- Bread score lines -->
+  <path d="M125,272 L122,308" stroke="#c89020" stroke-width="1.5" opacity="0.4"/>
+  <path d="M145,268 L143,308" stroke="#c89020" stroke-width="1.5" opacity="0.4"/>
+  <path d="M165,268 L164,308" stroke="#c89020" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Milk carton -->
+  <rect x="230" y="240" width="60" height="80" rx="4" fill="white" stroke="#e8e8e8" stroke-width="1.5" filter="url(#shg)"/>
+  <path d="M230,240 L260,220 L290,240" fill="#f0f8ff" stroke="#e0e8f0" stroke-width="1.5"/>
+  <rect x="238" y="255" width="44" height="30" rx="3" fill="#2d6eb8"/>
+  <text x="260" y="274" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="white">MILK</text>
+  <circle cx="260" cy="296" r="8" fill="#f0f8ff" stroke="#e0e0e0" stroke-width="1"/>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f5e6c8"/>
+      <stop offset="100%" stop-color="#e0c090"/>
+    </radialGradient>
+    <radialGradient id="rice2" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#f5e8b8"/>
+      <stop offset="100%" stop-color="#d4b870"/>
+    </radialGradient>
+    <filter id="sh2">
+      <feDropShadow dx="0" dy="14" stdDeviation="22" flood-color="rgba(0,0,0,0.4)"/>
+    </filter>
+    <filter id="sh2s">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="rgba(0,0,0,0.2)"/>
+    </filter>
+  </defs>
+
+  <!-- Handi pot body -->
+  <path d="M80,180 Q70,320 200,360 Q330,320 320,180 Q300,140 200,135 Q100,140 80,180Z"
+    fill="url(#bg)" filter="url(#sh2)" stroke="#c8a060" stroke-width="3"/>
+
+  <!-- Pot rim -->
+  <ellipse cx="200" cy="175" rx="125" ry="42" fill="#e8c88a" stroke="#c8a060" stroke-width="2"/>
+  <ellipse cx="200" cy="175" rx="118" ry="36" fill="#f0d090"/>
+
+  <!-- Rice layer -->
+  <path d="M82,195 Q85,310 200,348 Q315,310 318,195 Q300,185 200,182 Q100,185 82,195Z"
+    fill="url(#rice2)"/>
+
+  <!-- Saffron streaks -->
+  <path d="M120,210 Q160,205 200,208 Q240,205 280,210" stroke="#f5a623" stroke-width="8" fill="none" opacity="0.5" stroke-linecap="round"/>
+  <path d="M100,235 Q150,228 200,232 Q250,228 300,235" stroke="#e8901a" stroke-width="6" fill="none" opacity="0.4" stroke-linecap="round"/>
+  <path d="M110,258 Q155,252 200,255 Q245,252 290,258" stroke="#f5a623" stroke-width="5" fill="none" opacity="0.35" stroke-linecap="round"/>
+
+  <!-- Rice grain pattern -->
+  <ellipse cx="175" cy="218" rx="6" ry="2.5" fill="#fffff0" transform="rotate(-20,175,218)" opacity="0.8"/>
+  <ellipse cx="200" cy="215" rx="6" ry="2.5" fill="#fffff0" transform="rotate(10,200,215)" opacity="0.8"/>
+  <ellipse cx="225" cy="220" rx="6" ry="2.5" fill="#fffff0" transform="rotate(-30,225,220)" opacity="0.8"/>
+  <ellipse cx="162" cy="235" rx="5" ry="2" fill="#fffff0" transform="rotate(15,162,235)" opacity="0.7"/>
+  <ellipse cx="188" cy="240" rx="6" ry="2.5" fill="#fffff0" transform="rotate(-10,188,240)" opacity="0.7"/>
+  <ellipse cx="215" cy="237" rx="5" ry="2" fill="#fffff0" transform="rotate(20,215,237)" opacity="0.7"/>
+  <ellipse cx="238" cy="232" rx="5.5" ry="2" fill="#fffff0" transform="rotate(-25,238,232)" opacity="0.7"/>
+
+  <!-- Chicken/meat pieces -->
+  <path d="M155,255 Q165,242 178,248 Q185,260 175,268 Q163,268 155,255Z" fill="#c84820" filter="url(#sh2s)"/>
+  <path d="M218,260 Q228,246 242,252 Q250,264 240,272 Q227,272 218,260Z" fill="#b83c18" filter="url(#sh2s)"/>
+  <path d="M178,282 Q188,270 200,275 Q207,286 198,293 Q186,293 178,282Z" fill="#c84820" filter="url(#sh2s)"/>
+
+  <!-- Caramelized onions -->
+  <path d="M133,245 Q143,238 150,244 Q148,254 138,254 Q130,250 133,245Z" fill="#8B4513" opacity="0.8"/>
+  <path d="M252,268 Q262,261 268,267 Q266,277 256,277 Q248,273 252,268Z" fill="#8B4513" opacity="0.8"/>
+
+  <!-- Mint garnish -->
+  <ellipse cx="170" cy="210" rx="8" ry="5" fill="#2d8a2d" transform="rotate(-30,170,210)" opacity="0.9"/>
+  <ellipse cx="230" cy="208" rx="7" ry="4.5" fill="#2d8a2d" transform="rotate(20,230,208)" opacity="0.9"/>
+  <ellipse cx="200" cy="205" rx="9" ry="5.5" fill="#38a038" opacity="0.8"/>
+
+  <!-- Lemon slice -->
+  <circle cx="145" cy="225" r="13" fill="#f8e040" stroke="#d8b830" stroke-width="1.5" filter="url(#sh2s)"/>
+  <path d="M145,212 L145,238 M132,225 L158,225" stroke="#d4a820" stroke-width="1" opacity="0.6"/>
+  <path d="M136,215 L154,235 M136,235 L154,215" stroke="#d4a820" stroke-width="0.8" opacity="0.4"/>
+
+  <!-- Pot handles -->
+  <path d="M76,185 Q55,185 55,205 Q55,220 76,218" fill="none" stroke="#c8a060" stroke-width="8" stroke-linecap="round"/>
+  <path d="M324,185 Q345,185 345,205 Q345,220 324,218" fill="none" stroke="#c8a060" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Steam wisps -->
+  <path d="M165,130 Q170,110 160,90 Q150,70 158,52" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M200,125 Q208,105 198,82 Q188,62 196,42" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M235,130 Q242,108 232,88 Q222,68 230,48" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Price tag -->
+  <rect x="120" y="372" width="160" height="40" rx="20" fill="#1B1B1F"/>
+  <text x="200" y="398" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="16" font-weight="800" fill="white">Biryani ₹189</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <defs>
+    <radialGradient id="bowl" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f0e8d8"/>
+      <stop offset="100%" stop-color="#d8c8a8"/>
+    </radialGradient>
+    <radialGradient id="broth" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#e8901a"/>
+      <stop offset="100%" stop-color="#c06808"/>
+    </radialGradient>
+    <filter id="sh4">
+      <feDropShadow dx="0" dy="12" stdDeviation="20" flood-color="rgba(0,0,0,0.38)"/>
+    </filter>
+  </defs>
+
+  <!-- Bowl body -->
+  <path d="M50,170 Q45,295 180,320 Q315,295 310,170 Q290,145 180,142 Q70,145 50,170Z"
+    fill="url(#bowl)" filter="url(#sh4)" stroke="#c8a870" stroke-width="3"/>
+
+  <!-- Broth fill -->
+  <path d="M54,180 Q52,290 180,315 Q308,290 306,180 Q290,165 180,162 Q70,165 54,180Z"
+    fill="url(#broth)"/>
+
+  <!-- Bowl rim highlight -->
+  <ellipse cx="180" cy="168" rx="132" ry="28" fill="#e8c888" stroke="#c8a060" stroke-width="2"/>
+  <ellipse cx="180" cy="168" rx="124" ry="22" fill="#f0d090"/>
+
+  <!-- Noodle swirls over broth -->
+  <path d="M90,210 Q120,185 150,205 Q180,225 210,200 Q240,175 265,195 Q285,210 275,225"
+    fill="none" stroke="#f8f0d0" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+  <path d="M80,232 Q115,208 145,228 Q175,248 205,222 Q235,196 262,214 Q282,228 272,245"
+    fill="none" stroke="#f5e8c0" stroke-width="5.5" stroke-linecap="round" opacity="0.85"/>
+  <path d="M88,255 Q122,232 152,250 Q182,268 212,243 Q242,218 265,234 Q282,246 273,262"
+    fill="none" stroke="#f8f0d0" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  <path d="M100,275 Q130,255 158,270 Q186,285 214,262 Q242,239 262,255"
+    fill="none" stroke="#f5e8c0" stroke-width="4.5" stroke-linecap="round" opacity="0.75"/>
+  <path d="M118,292 Q144,275 168,286 Q192,297 216,278"
+    fill="none" stroke="#f8f0d0" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Egg halves -->
+  <ellipse cx="118" cy="212" rx="22" ry="20" fill="#fffff0" stroke="#e8d090" stroke-width="1.5"/>
+  <ellipse cx="118" cy="212" rx="13" ry="12" fill="#f5b830"/>
+  <ellipse cx="114" cy="208" rx="5" ry="4" fill="#ffd060" opacity="0.6"/>
+
+  <ellipse cx="242" cy="208" rx="22" ry="20" fill="#fffff0" stroke="#e8d090" stroke-width="1.5"/>
+  <ellipse cx="242" cy="208" rx="13" ry="12" fill="#f5b830"/>
+  <ellipse cx="238" cy="204" rx="5" ry="4" fill="#ffd060" opacity="0.6"/>
+
+  <!-- Pork/chicken slices -->
+  <path d="M148,195 Q158,183 170,188 Q176,200 168,207 Q156,207 148,195Z" fill="#e8805a"/>
+  <path d="M193,190 Q204,178 216,183 Q222,196 213,203 Q201,203 193,190Z" fill="#d87050"/>
+
+  <!-- Spring onion garnish -->
+  <path d="M165,178 Q175,165 182,175 Q185,185 178,190" stroke="#2d8a2d" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M195,175 Q205,162 212,172 Q215,182 208,186" stroke="#2d8a2d" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- Chili slices -->
+  <ellipse cx="156" cy="240" rx="8" ry="4" fill="#e82020" transform="rotate(-20,156,240)" opacity="0.9"/>
+  <ellipse cx="210" cy="237" rx="7" ry="3.5" fill="#e82020" transform="rotate(15,210,237)" opacity="0.9"/>
+
+  <!-- Sesame seeds floating -->
+  <circle cx="135" cy="260" r="2.5" fill="#f8e090" opacity="0.8"/>
+  <circle cx="175" cy="275" r="2" fill="#f8e090" opacity="0.7"/>
+  <circle cx="220" cy="265" r="2.5" fill="#f8e090" opacity="0.8"/>
+  <circle cx="195" cy="285" r="2" fill="#f8e090" opacity="0.7"/>
+
+  <!-- Chopsticks -->
+  <line x1="295" y1="130" x2="220" y2="250" stroke="#8B6030" stroke-width="5" stroke-linecap="round"/>
+  <line x1="308" y1="135" x2="232" y2="258" stroke="#6B4820" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Steam -->
+  <path d="M155,138 Q160,118 152,98" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M180,133 Q188,112 180,90" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M205,138 Q212,117 204,96" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Price tag -->
+  <rect x="105" y="330" width="150" height="38" rx="19" fill="#1B1B1F"/>
+  <text x="180" y="354" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="15" font-weight="800" fill="white">Noodles ₹99</text>
+</svg>

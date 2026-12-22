@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 340" width="500" height="340">
+  <defs>
+    <radialGradient id="bg-dine" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#2a1a0a"/>
+      <stop offset="100%" stop-color="#150d04"/>
+    </radialGradient>
+    <filter id="sh-dine">
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="rgba(0,0,0,0.5)"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="500" height="340" fill="url(#bg-dine)"/>
+
+  <!-- Ambient light circles -->
+  <circle cx="400" cy="80" r="140" fill="rgba(255,180,60,0.08)"/>
+  <circle cx="100" cy="260" r="100" fill="rgba(255,100,20,0.06)"/>
+
+  <!-- Table surface -->
+  <ellipse cx="250" cy="260" rx="220" ry="50" fill="#1a0e06" stroke="#3a2010" stroke-width="2" opacity="0.9"/>
+
+  <!-- Candle glow -->
+  <circle cx="380" cy="200" r="40" fill="rgba(255,180,60,0.15)"/>
+  <!-- Candle -->
+  <rect x="373" y="192" width="14" height="40" rx="4" fill="#f8f0e0" stroke="#e8d8c0" stroke-width="1"/>
+  <path d="M380,192 Q376,180 380,170 Q384,180 380,192Z" fill="#f5a820"/>
+  <ellipse cx="380" cy="172" rx="4" ry="6" fill="#ffe040" opacity="0.9" filter="url(#glow)"/>
+
+  <!-- Wine glass left -->
+  <path d="M118,220 Q105,180 105,155 Q118,140 132,155 Q132,180 118,220Z" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+  <ellipse cx="118" cy="155" rx="13" ry="6" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+  <line x1="118" y1="220" x2="118" y2="240" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+  <ellipse cx="118" cy="241" rx="16" ry="5" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+  <!-- Wine fill -->
+  <path d="M109,175 Q109,160 118,158 Q127,160 127,175 Q123,185 118,185 Q113,185 109,175Z" fill="#8B2252" opacity="0.7"/>
+
+  <!-- Wine glass right -->
+  <path d="M382,220 Q369,180 369,155 Q382,140 396,155 Q396,180 382,220Z" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+  <ellipse cx="382" cy="155" rx="13" ry="6" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+  <line x1="382" y1="220" x2="382" y2="240" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+  <ellipse cx="382" cy="241" rx="16" ry="5" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+  <!-- White wine fill -->
+  <path d="M373,175 Q373,160 382,158 Q391,160 391,175 Q387,185 382,185 Q377,185 373,175Z" fill="#f0d040" opacity="0.5"/>
+
+  <!-- Main plate -->
+  <ellipse cx="250" cy="230" rx="90" ry="22" fill="#f0e8d8" stroke="#d8c8a8" stroke-width="2" filter="url(#sh-dine)"/>
+  <ellipse cx="250" cy="226" rx="78" ry="18" fill="#faf4ec"/>
+
+  <!-- Steak on plate -->
+  <path d="M200,222 Q210,206 230,208 Q250,206 265,210 Q278,218 275,228 Q268,238 248,240 Q225,240 210,235 Q198,230 200,222Z"
+    fill="#8B3010" stroke="#6B2008" stroke-width="1.5" filter="url(#sh-dine)"/>
+  <!-- Steak grill marks -->
+  <path d="M215,215 Q235,210 252,215" stroke="#4a1808" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
+  <path d="M218,222 Q238,217 255,222" stroke="#4a1808" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
+  <!-- Butter pat -->
+  <ellipse cx="238" cy="210" rx="10" ry="6" fill="#f8d840" opacity="0.9"/>
+  <!-- Herbs -->
+  <path d="M252,208 Q260,200 262,208" stroke="#2d8a2d" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Side: asparagus bundle -->
+  <path d="M278,225 Q282,205 280,195 Q278,185 280,178" stroke="#2d8a2d" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.9"/>
+  <path d="M284,226 Q288,205 286,194 Q284,183 286,175" stroke="#38a038" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85"/>
+  <path d="M290,227 Q294,206 292,195 Q290,184 292,176" stroke="#2d8a2d" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.9"/>
+  <!-- Asparagus tips -->
+  <path d="M280,178 Q278,170 282,170 Q285,173 280,178Z" fill="#1a6a1a"/>
+  <path d="M286,175 Q284,167 288,167 Q291,170 286,175Z" fill="#1a6a1a"/>
+
+  <!-- Restaurant name overlay -->
+  <rect x="0" y="0" width="500" height="80" fill="rgba(0,0,0,0.5)"/>
+  <text x="250" y="35" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="22" font-weight="800" fill="white">The Grand Kitchen</text>
+  <text x="250" y="58" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,0.7)">Fine Dining · Continental · ₹1200 for two</text>
+
+  <!-- Rating badge -->
+  <rect x="20" y="10" width="72" height="30" rx="15" fill="#1BA672"/>
+  <text x="56" y="30" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="13" font-weight="800" fill="white">⭐ 4.8</text>
+
+  <!-- Offer bar -->
+  <rect x="0" y="300" width="500" height="40" fill="#1BA672"/>
+  <text x="250" y="325" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="14" font-weight="800" fill="white">🎉 Flat 20% off on pre-booking · +3 more offers</text>
+</svg>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" width="520" height="520">
+  <defs>
+    <radialGradient id="plate" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f8f0e8"/>
+      <stop offset="100%" stop-color="#e8d8c0"/>
+    </radialGradient>
+    <radialGradient id="rice" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fffff0"/>
+      <stop offset="100%" stop-color="#f5f0d8"/>
+    </radialGradient>
+    <radialGradient id="dal" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#f5a623"/>
+      <stop offset="100%" stop-color="#e08c10"/>
+    </radialGradient>
+    <radialGradient id="curry" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#e8521a"/>
+      <stop offset="100%" stop-color="#c43d08"/>
+    </radialGradient>
+    <radialGradient id="green" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#5cb85c"/>
+      <stop offset="100%" stop-color="#3d8b3d"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="20" flood-color="rgba(0,0,0,0.35)"/>
+    </filter>
+    <filter id="shadow-soft">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="rgba(0,0,0,0.2)"/>
+    </filter>
+  </defs>
+
+  <!-- Outer plate rim -->
+  <ellipse cx="260" cy="280" rx="230" ry="220" fill="url(#plate)" filter="url(#shadow)"/>
+  <ellipse cx="260" cy="280" rx="230" ry="220" fill="none" stroke="#d4b896" stroke-width="6"/>
+  <ellipse cx="260" cy="280" rx="215" ry="205" fill="none" stroke="#e8d0b0" stroke-width="2"/>
+
+  <!-- Inner plate surface -->
+  <ellipse cx="260" cy="282" rx="210" ry="200" fill="#faf4ec"/>
+
+  <!-- Rice mound centre -->
+  <ellipse cx="260" cy="290" rx="90" ry="75" fill="url(#rice)" filter="url(#shadow-soft)"/>
+  <!-- Rice grain texture lines -->
+  <ellipse cx="260" cy="290" rx="80" ry="66" fill="none" stroke="#e8e0c0" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="210" y1="290" x2="310" y2="290" stroke="#e8e0c0" stroke-width="1" opacity="0.5"/>
+  <line x1="220" y1="270" x2="300" y2="310" stroke="#e8e0c0" stroke-width="1" opacity="0.4"/>
+
+  <!-- Dal bowl top-left -->
+  <ellipse cx="145" cy="210" rx="52" ry="48" fill="url(#dal)" filter="url(#shadow-soft)"/>
+  <ellipse cx="145" cy="210" rx="42" ry="38" fill="#f5b830" opacity="0.6"/>
+  <ellipse cx="138" cy="204" rx="15" ry="10" fill="#ffd060" opacity="0.5"/>
+  <!-- Tadka dots -->
+  <circle cx="150" cy="218" r="3" fill="#c43d08"/>
+  <circle cx="140" cy="215" r="2" fill="#c43d08"/>
+  <circle cx="155" cy="208" r="2.5" fill="#8B4513"/>
+
+  <!-- Curry bowl top-right -->
+  <ellipse cx="375" cy="210" rx="52" ry="48" fill="url(#curry)" filter="url(#shadow-soft)"/>
+  <ellipse cx="375" cy="210" rx="42" ry="38" fill="#e8601a" opacity="0.5"/>
+  <ellipse cx="368" cy="204" rx="14" ry="9" fill="#ff8040" opacity="0.5"/>
+  <!-- Cream swirl -->
+  <path d="M385,210 Q390,200 380,195 Q370,200 375,210" fill="none" stroke="white" stroke-width="2" opacity="0.7"/>
+
+  <!-- Raita bottom-left -->
+  <ellipse cx="148" cy="355" rx="47" ry="43" fill="white" filter="url(#shadow-soft)" stroke="#e8d8c8" stroke-width="2"/>
+  <ellipse cx="148" cy="355" rx="37" ry="33" fill="#f8f8f8"/>
+  <circle cx="148" cy="355" r="12" fill="url(#green)" opacity="0.7"/>
+  <circle cx="142" cy="349" r="4" fill="#ff4040" opacity="0.8"/> <!-- tomato -->
+  <circle cx="156" cy="362" r="3.5" fill="#ff4040" opacity="0.8"/>
+
+  <!-- Sabzi bottom-right -->
+  <ellipse cx="372" cy="355" rx="47" ry="43" fill="url(#green)" filter="url(#shadow-soft)"/>
+  <ellipse cx="372" cy="355" rx="37" ry="33" fill="#68c068" opacity="0.6"/>
+  <path d="M355,350 Q360,340 370,345 Q380,340 385,350 Q380,362 370,360 Q360,362 355,350Z" fill="#4a9e4a" opacity="0.8"/>
+  <ellipse cx="368" cy="348" rx="10" ry="6" fill="#90d890" opacity="0.6"/>
+
+  <!-- Papad crescent -->
+  <path d="M230,165 Q260,145 290,165 Q300,195 260,205 Q220,195 230,165Z" fill="#e8c870" stroke="#c8a840" stroke-width="1.5" opacity="0.9"/>
+  <path d="M235,170 Q260,152 285,170" fill="none" stroke="#c8a840" stroke-width="1" stroke-dasharray="3,2"/>
+  <!-- Papad dots -->
+  <circle cx="250" cy="178" r="2" fill="#c8a840" opacity="0.6"/>
+  <circle cx="265" cy="175" r="1.5" fill="#c8a840" opacity="0.6"/>
+  <circle cx="275" cy="180" r="2" fill="#c8a840" opacity="0.6"/>
+
+  <!-- Pickle accent -->
+  <path d="M310,165 Q320,152 330,158 Q338,170 325,178 Q314,174 310,165Z" fill="#2d8a2d" opacity="0.9"/>
+  <path d="M313,164 Q322,153 328,158" fill="none" stroke="#1a5a1a" stroke-width="1.5"/>
+
+  <!-- Roti/Chapati leaning -->
+  <ellipse cx="192" cy="175" rx="38" ry="34" fill="#d4a060" transform="rotate(-20,192,175)" filter="url(#shadow-soft)"/>
+  <ellipse cx="192" cy="175" rx="30" ry="27" fill="#c89050" transform="rotate(-20,192,175)" opacity="0.7"/>
+  <ellipse cx="192" cy="175" rx="20" ry="18" fill="#e8b070" transform="rotate(-20,192,175)" opacity="0.5"/>
+
+  <!-- Spoon -->
+  <ellipse cx="430" cy="295" rx="12" ry="10" fill="#e8e0d0" stroke="#c0b8a0" stroke-width="1.5" transform="rotate(30,430,295)"/>
+  <rect x="427" y="303" width="6" height="55" rx="3" fill="#d0c8b8" stroke="#b8b0a0" stroke-width="1" transform="rotate(30,430,330)"/>
+
+  <!-- Garnish coriander dots -->
+  <circle cx="260" cy="262" r="3" fill="#2d8a2d" opacity="0.8"/>
+  <circle cx="270" cy="275" r="2.5" fill="#2d8a2d" opacity="0.8"/>
+  <circle cx="250" cy="278" r="2" fill="#2d8a2d" opacity="0.7"/>
+  <circle cx="265" cy="295" r="2.5" fill="#2d8a2d" opacity="0.6"/>
+
+  <!-- Price tag -->
+  <rect x="170" y="438" width="180" height="44" rx="22" fill="#FF5200"/>
+  <text x="260" y="466" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="17" font-weight="800" fill="white">Paneer Thali ₹139</text>
+</svg>

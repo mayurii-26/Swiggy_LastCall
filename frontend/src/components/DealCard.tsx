@@ -1,10 +1,9 @@
-import { Clock, MapPin, Star, Sparkles } from 'lucide-react'
+import { Clock, MapPin, Star, Sparkles, Flame } from 'lucide-react'
 import type { Listing } from '../types'
 import { formatINR, formatTimeRemaining } from '../lib/format'
 import { getFoodImageUrl } from '../lib/foodImages'
 import { VegBadge } from './StatusBadge'
 import { FoodImage } from './ui/FoodImage'
-import { Button } from './ui/Button'
 
 export function DealCard({
   listing,
@@ -18,149 +17,169 @@ export function DealCard({
   const { label: timeLabel, urgent } = formatTimeRemaining(listing.expires_at)
   const isSoldOut = listing.status !== 'ACTIVE' || listing.quantity_remaining <= 0
   const imgUrl = listing.image_url || getFoodImageUrl(listing.title, listing.category)
+  const lowStock = !isSoldOut && listing.quantity_remaining <= 3
 
   return (
     <article
-      onClick={() => onSelect(listing)}
+      onClick={() => !isSoldOut && onSelect(listing)}
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault()
-          onSelect(listing)
+          if (!isSoldOut) onSelect(listing)
         }
       }}
-      className={`group flex flex-col overflow-hidden rounded-2xl border bg-white text-left transition-all duration-200 cursor-pointer hover:border-[#D6CFC5] hover:shadow-[0_10px_24px_-14px_rgba(31,29,26,0.18)] focus:outline-none focus:ring-2 focus:ring-[#FC8019]/40 ${
-        featured ? 'border-[#FCD5B5]' : 'border-[#E8E3DC]'
-      }`}
+      className={`restaurant-card group flex flex-col text-left border focus:outline-none focus:ring-2 focus:ring-[#FC8019]/40 ${
+        isSoldOut ? 'opacity-70 cursor-default' : 'cursor-pointer'
+      } ${featured ? 'border-[#FCD5B5]' : 'border-[#EDE8E0]'}`}
     >
-      {/* Food Photography */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F3F0EB]">
+      {/* Food Photo */}
+      <div className="relative card-photo w-full overflow-hidden bg-[#F3EEE9]">
         <FoodImage
           src={imgUrl}
           alt={listing.title}
-          className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]"
+          className={`h-full w-full transition-transform duration-500 ${!isSoldOut ? 'group-hover:scale-[1.06]' : ''}`}
         />
 
-        {/* Top badges */}
-        <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
-            <span className="inline-flex items-center rounded-md bg-[#1F1D1A] px-2 py-1 text-[11px] font-bold tracking-wide text-white tabular-nums">
-              {listing.discount_percent}% OFF
+        {/* Photo overlay scrim */}
+        <div className="absolute inset-0 photo-scrim pointer-events-none" />
+
+        {/* Sold-out overlay */}
+        {isSoldOut && (
+          <div className="absolute inset-0 flex items-center justify-center bg-[#1C1C1C]/55">
+            <span className="rounded-xl bg-[#1C1C1C]/90 px-4 py-2 text-sm font-extrabold uppercase tracking-widest text-white">
+              Sold Out
             </span>
-            {featured && (
-              <span className="inline-flex items-center rounded-md bg-[#FC8019] px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
-                Featured
-              </span>
-            )}
           </div>
+        )}
+
+        {/* Discount badge — top left */}
+        <div className="absolute left-0 top-0 flex flex-col items-start gap-1 pointer-events-none">
+          <div className="discount-ribbon">
+            {listing.discount_percent}% OFF
+          </div>
+        </div>
+
+        {/* Top right: featured / time badges */}
+        <div className="absolute right-2 top-2 flex flex-col items-end gap-1.5 pointer-events-none">
+          {featured && (
+            <span className="inline-flex items-center gap-1 rounded-lg bg-[#FC8019] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white shadow">
+              <Flame className="h-2.5 w-2.5" />
+              Featured
+            </span>
+          )}
+          {listing.is_surprise_bag && (
+            <span className="inline-flex items-center gap-1 rounded-lg border border-[#FCD5B5] bg-white/95 px-2 py-0.5 text-[10px] font-bold text-[#C25900]">
+              <Sparkles className="h-2.5 w-2.5" />
+              Surprise Bag
+            </span>
+          )}
           <span
-            className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold tabular-nums ${
+            className={`inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-bold tabular-nums shadow-sm ${
               urgent
-                ? 'bg-[#B42318] text-white'
-                : 'border border-[#E8E3DC] bg-white/95 text-[#1F1D1A]'
+                ? 'bg-[#D7385E] text-white'
+                : 'bg-[#1C1C1C]/85 text-white'
             }`}
           >
+            {urgent && <span className="urgency-dot h-1.5 w-1.5 rounded-full bg-white" />}
             <Clock className="h-3 w-3" />
             {timeLabel}
           </span>
         </div>
 
-        {/* Bottom overlay tags */}
-        <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center rounded-md border border-[#E8E3DC] bg-white/95 px-2 py-0.5 text-[10px] font-semibold text-[#5E5A54]">
-            {listing.category}
-          </span>
-          {listing.is_surprise_bag && (
-            <span className="inline-flex items-center gap-1 rounded-md border border-[#FCD5B5] bg-[#FFF4EA] px-2 py-0.5 text-[10px] font-semibold text-[#C25900]">
-              <Sparkles className="h-3 w-3" />
-              Surprise Bag
-            </span>
-          )}
-        </div>
+        {/* Bottom overlay: offer strip */}
+        {!isSoldOut && listing.discount_percent >= 30 && (
+          <div className="card-offer-strip pointer-events-none">
+            🎉 {listing.discount_percent}% off · Save {formatINR(listing.original_price - listing.discounted_price)}
+          </div>
+        )}
       </div>
 
-      {/* Body */}
-      <div className="flex flex-1 flex-col p-4">
-        {/* Restaurant & rating */}
-        <div className="flex items-center justify-between gap-2 text-xs">
-          <span className="truncate font-semibold text-[#5E5A54]">
+      {/* Card Body */}
+      <div className="flex flex-1 flex-col p-3.5">
+        {/* Restaurant + rating */}
+        <div className="flex items-center justify-between gap-2">
+          <span className="truncate text-[12px] font-semibold text-[#686B76]">
             {listing.restaurant_name}
           </span>
-          <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#1F1D1A] tabular-nums">
-            <Star className="h-3.5 w-3.5 fill-[#15803D] text-[#15803D]" />
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-[#48C479] px-1.5 py-0.5 text-[11px] font-bold text-white tabular-nums">
+            <Star className="h-3 w-3 fill-white stroke-none" />
             {listing.restaurant_rating.toFixed(1)}
           </span>
         </div>
 
-        {/* Location line */}
-        <p className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-[#8A847C]">
-          <MapPin className="h-3 w-3 shrink-0" />
-          <span className="truncate">
-            {listing.restaurant_zone} • {listing.restaurant_walk_minutes} min walk
-          </span>
-        </p>
-
-        {/* Title & Veg indicator */}
-        <div className="mt-2.5 flex items-start gap-2">
-          <div className="mt-[3px]">
+        {/* Title + veg */}
+        <div className="mt-1.5 flex items-start gap-1.5">
+          <div className="mt-[3px] shrink-0">
             <VegBadge isVeg={listing.is_veg} />
           </div>
-          <h3 className="line-clamp-2 font-display text-[15px] font-bold leading-snug text-[#1F1D1A]">
+          <h3 className="line-clamp-2 font-display text-[15px] font-extrabold leading-snug text-[#1C1C1C]">
             {listing.title}
           </h3>
         </div>
 
-        {/* Collection window pill */}
-        <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px] font-medium">
-          <span className="inline-flex items-center gap-1 rounded-md bg-[#FAF8F5] border border-[#EFECE6] px-2 py-0.5 text-[#5E5A54]">
+        {/* Meta pills row */}
+        <div className="mt-2 flex flex-wrap items-center gap-1.5">
+          <span className="delivery-pill">
+            <MapPin className="h-3 w-3 text-[#FC8019]" />
+            {listing.restaurant_zone} · {listing.restaurant_walk_minutes} min
+          </span>
+          <span className="delivery-pill">
             <Clock className="h-3 w-3 text-[#FC8019]" />
-            Pickup {listing.pickup_start}–{listing.pickup_end}
+            {listing.pickup_start}–{listing.pickup_end}
           </span>
           {listing.is_available_now && !isSoldOut && (
-            <span className="inline-flex items-center gap-1 rounded-md bg-[#ECFDF3] px-2 py-0.5 text-[#15803D] font-semibold">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#15803D]" />
-              Available now
+            <span className="inline-flex items-center gap-1 rounded-md bg-[#ECFDF3] px-1.5 py-0.5 text-[11px] font-bold text-[#0F8A65]">
+              <span className="urgency-dot h-1.5 w-1.5 rounded-full bg-[#0F8A65]" />
+              Now
             </span>
           )}
         </div>
 
-        {/* Footer */}
-        <div className="mt-auto flex items-end justify-between border-t border-[#F0ECE6] pt-3.5 mt-4">
+        {/* Price + CTA footer */}
+        <div className="mt-auto flex items-end justify-between border-t border-[#F0EBE4] pt-3 mt-3">
           <div>
             <div className="flex items-baseline gap-1.5 tabular-nums">
-              <span className="font-display text-lg font-bold text-[#1F1D1A]">
+              <span className="font-display text-lg font-extrabold text-[#1C1C1C]">
                 {formatINR(listing.discounted_price)}
               </span>
-              <span className="text-xs font-medium text-[#8A847C] line-through">
+              <span className="text-xs font-medium text-[#93959F] line-through">
                 {formatINR(listing.original_price)}
               </span>
             </div>
             <p
-              className={`text-[11px] font-semibold ${
+              className={`mt-0.5 text-[11px] font-bold ${
                 isSoldOut
-                  ? 'text-[#8A847C]'
-                  : listing.quantity_remaining <= 3
-                    ? 'text-[#B42318]'
-                    : 'text-[#5E5A54]'
+                  ? 'text-[#93959F]'
+                  : lowStock
+                    ? 'text-[#D7385E]'
+                    : 'text-[#0F8A65]'
               }`}
             >
               {isSoldOut
                 ? 'Sold out'
-                : `${listing.quantity_remaining} left`}
+                : lowStock
+                  ? `Only ${listing.quantity_remaining} left!`
+                  : `${listing.quantity_remaining} portions available`}
             </p>
           </div>
-          <Button
-            size="sm"
-            variant={isSoldOut ? 'outline' : 'primary'}
-            disabled={isSoldOut}
-            onClick={(e) => {
-              e.stopPropagation()
-              onSelect(listing)
-            }}
-          >
-            {isSoldOut ? 'Sold Out' : 'Reserve Meal'}
-          </Button>
+
+          {!isSoldOut ? (
+            <button
+              onClick={(e) => {
+                e.stopPropagation()
+                onSelect(listing)
+              }}
+              className="btn-add"
+            >
+              Reserve
+            </button>
+          ) : (
+            <span className="rounded-xl border border-[#E9E2D8] bg-[#F8F4F0] px-4 py-1.5 text-[12px] font-bold text-[#93959F]">
+              Sold Out
+            </span>
+          )}
         </div>
       </div>
     </article>

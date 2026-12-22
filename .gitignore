@@ -25,3 +25,11 @@ dist/
 # OS
 .DS_Store
 Thumbs.db
+
+# Runway server
+server/node_modules/
+server/dist/
+server/.env
+server/.tokens.json
+.tokens.json
+*.tokens.json

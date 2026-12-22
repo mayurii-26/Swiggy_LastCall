@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" fill="#2a1a0a"/>
+  <radialGradient id="bg1" cx="30%" cy="30%" r="70%">
+    <stop offset="0%" stop-color="#3d2010"/>
+    <stop offset="100%" stop-color="#1a0d05"/>
+  </radialGradient>
+  <rect width="400" height="300" fill="url(#bg1)"/>
+  <ellipse cx="200" cy="175" rx="130" ry="110" fill="#f0e8d8" opacity="0.95"/>
+  <ellipse cx="200" cy="175" rx="118" ry="98" fill="#faf4ec"/>
+  <ellipse cx="200" cy="180" rx="80" ry="68" fill="#f5a623" opacity="0.9"/>
+  <path d="M145,175 Q160,152 175,160 Q185,172 178,183 Q165,185 145,175Z" fill="#c43808" opacity="0.95"/>
+  <path d="M218,170 Q234,148 248,156 Q258,168 250,180 Q237,183 218,170Z" fill="#b83308" opacity="0.95"/>
+  <path d="M155,195 Q170,175 182,182 Q190,194 183,203 Q170,205 155,195Z" fill="#c43808" opacity="0.9"/>
+  <path d="M200,163 Q210,150 218,155 Q220,165 215,170 Q205,170 200,163Z" fill="#38a038" opacity="0.9"/>
+  <ellipse cx="168" cy="168" rx="7" ry="4" fill="#f8d840" opacity="0.8" transform="rotate(-10,168,168)"/>
+  <circle cx="192" cy="192" r="4" fill="#fffff0" opacity="0.7"/>
+  <circle cx="208" cy="183" r="3" fill="#fffff0" opacity="0.6"/>
+  <rect x="0" y="0" width="400" height="80" fill="rgba(0,0,0,0.6)"/>
+  <text x="200" y="38" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="20" font-weight="800" fill="white">Butter Chicken</text>
+  <text x="200" y="62" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,0.65)">Punjab Dhaba · 25–30 min</text>
+  <rect x="8" y="8" width="66" height="28" rx="14" fill="#1BA672"/>
+  <text x="41" y="27" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="12" font-weight="800" fill="white">⭐ 4.5</text>
+</svg>

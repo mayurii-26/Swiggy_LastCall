@@ -109,7 +109,7 @@ export function MyReservationsPage({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 fade-in">
       <PageHeader
         eyebrow="Student"
         title="My Reservations"
