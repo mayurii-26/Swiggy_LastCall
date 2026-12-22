@@ -99,7 +99,13 @@ function parseQuery(text) {
   const priceMatch = lower.match(/(?:under|below|within|₹|rs\.?)\s*(\d+)/);
   const maxPrice = priceMatch ? parseInt(priceMatch[1]) : null;
   const veg = lower.includes('veg') && !lower.includes('non-veg') ? true : null;
-  const keywords = text.replace(/under|below|₹|rs\.?\s*\d+/gi, '').trim();
+
+  // Strip price qualifiers and generic meal-time/filler words to get searchable keywords
+  const FILLER = /\b(under|below|within|dinner|lunch|breakfast|meal|food|something|options?|cheap|quick)\b/gi;
+  const keywords = text
+    .replace(/₹\s*\d+|rs\.?\s*\d+/gi, '')
+    .replace(FILLER, '')
+    .trim();
 
   // Map canned suggestions that don't have an explicit price
   if (!maxPrice) {
@@ -528,7 +534,7 @@ export function PlannerScreen() {
 
               {/* Dish carousel */}
               {msg.dishes?.length > 0 && (
-                <div className="flex gap-3 overflow-x-auto rw-no-scroll pb-1 w-full max-w-[min(100%,580px)]">
+                <div className="flex gap-3 overflow-x-auto rw-no-scroll pb-2 pr-4 w-full max-w-[min(100%,580px)]">
                   {msg.dishes.map((dish) => (
                     <DishCard
                       key={dish.id}

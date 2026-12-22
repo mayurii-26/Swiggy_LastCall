@@ -9,7 +9,7 @@ import {
   treatFundIncrement,
 } from '../utils/budget.js';
 
-const STORAGE_KEY = 'runway_app_state_v3';
+const STORAGE_KEY = 'runway_app_state_v4';
 
 // ── Default state ─────────────────────────────────────────────────────────────
 const DEFAULT_STATE = {
