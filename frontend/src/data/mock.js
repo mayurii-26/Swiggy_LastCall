@@ -45,7 +45,7 @@ export const MOCK_DISHES = [
     id: 'd7', restaurant: 'Dosa Corner', name: 'Masala Dosa',
     price: 69, rating: 4.3, eta: '15–20 min', veg: true, cuisine: 'South Indian',
     emoji: '🫓',
-    imageUrl: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=400&q=85',
+    imageUrl: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=400&q=85',
   },
   {
     id: 'd8', restaurant: 'Burger Bros', name: 'Veg Zinger Burger + Fries',
@@ -69,7 +69,7 @@ export const MOCK_DISHES = [
     id: 'd11', restaurant: 'Rolls & More', name: 'Chicken Kathi Roll',
     price: 115, rating: 4.4, eta: '20–25 min', veg: false, cuisine: 'Rolls',
     emoji: '🌯',
-    imageUrl: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c2?auto=format&fit=crop&w=400&q=85',
+    imageUrl: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=400&q=85',
   },
   {
     id: 'd12', restaurant: 'Idli Palace', name: 'Idli Vada Combo (4+2)',
@@ -117,7 +117,7 @@ export const MOCK_DISHES = [
     id: 'd19', restaurant: 'Spice Route', name: 'Paneer Tikka Wrap',
     price: 125, rating: 4.3, eta: '25–30 min', veg: true, cuisine: 'Wraps',
     emoji: '🌮',
-    imageUrl: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d6?auto=format&fit=crop&w=400&q=85',
+    imageUrl: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=400&q=85',
   },
   {
     id: 'd20', restaurant: 'Chai & Snacks', name: 'Bread Pakora + Chutney',
