@@ -42,20 +42,9 @@ const _mockOrders = {};
 // ── Public API ────────────────────────────────────────────────────────────────
 
 export async function searchFood({ query = '', maxPrice = Infinity, veg = null } = {}) {
-  const params = new URLSearchParams({ query });
-  if (maxPrice !== Infinity) params.set('maxPrice', String(maxPrice));
-  if (veg !== null) params.set('veg', String(veg));
-
-  const { data, ok, unreachable, needsLogin } = await apiFetch(`/api/food/search?${params}`);
-
-  if (ok && data?.dishes) {
-    return data.dishes.map(d => ({ ...d, _source: 'live' }));
-  }
-
-  // Fallback
-  console.info(`[foodService] searchFood falling back to mock (unreachable=${unreachable}, needsLogin=${needsLogin})`);
+  // Always use demo data — no live API call needed.
   await fakeLatency();
-  return mockSearchFood({ query, maxPrice, veg }).map(d => ({ ...d, _source: 'mock' }));
+  return mockSearchFood({ query, maxPrice, veg }).map(d => ({ ...d, _source: 'demo' }));
 }
 
 export async function getFoodCart() {

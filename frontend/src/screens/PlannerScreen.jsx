@@ -1,7 +1,8 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import { Send, ShoppingCart, Sparkles, Mic, Clock, Leaf } from 'lucide-react';
 import { useApp } from '../context/AppContext.jsx';
 import { searchFood, addToCart, removeFromCart, placeFoodOrder } from '../services/foodService.js';
+import { MOCK_DISHES } from '../data/mock.js';
 import { formatRupees } from '../utils/budget.js';
 import { CartSheet } from '../components/CartSheet.jsx';
 
@@ -268,9 +269,31 @@ export function PlannerScreen() {
   const messages  = state.chatMessages;
   const cartTotal = cart.reduce((s, i) => s + i.price * (i.quantity || 1), 0);
 
+  // Seed a welcome message with popular demo dishes on first open
+  useLayoutEffect(() => {
+    if (messages.length === 0) {
+      const popular = MOCK_DISHES.filter(d =>
+        state.user.foodPref === 'veg' ? d.veg : true
+      ).sort((a, b) => b.rating - a.rating).slice(0, 3);
+
+      dispatch({
+        type: 'ADD_CHAT_MESSAGE',
+        payload: {
+          role: 'bot',
+          text: `Hey ${state.user.name}! 👋 You have ${formatRupees(todayRemaining)} left today. Here are some top picks — or tell me what you're craving!`,
+          dishes: popular,
+          id: Date.now(),
+        },
+      });
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, loading]);
+
+
 
   const sendMessage = async (text) => {
     if (!text.trim()) return;
