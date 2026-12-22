@@ -137,17 +137,21 @@ function TypingIndicator() {
 }
 
 /* ─── Dish card — full-bleed photo ─────────────────────── */
-function DishCard({ dish, onAdd, added }) {
+function DishCard({ dish, onAdd, onSelect, added }) {
   const imgSrc = getDishImage(dish);
-  const leftAfter = /* will be computed by parent if needed */ null;
 
   return (
     <div
       className="shrink-0 glass-white rw-lift"
       style={{ width: 192, borderRadius: 24, overflow: 'hidden', border: 'none', display: 'flex', flexDirection: 'column' }}
     >
-      {/* Full-bleed photo — 160px tall */}
-      <div className="relative shrink-0" style={{ height: 160 }}>
+      {/* Full-bleed photo — 160px tall — clicking opens chat about this dish */}
+      <button
+        onClick={() => onSelect(dish)}
+        className="relative shrink-0 w-full text-left"
+        style={{ height: 160, display: 'block', background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}
+        aria-label={`Tell me more about ${dish.name}`}
+      >
         <img
           src={imgSrc}
           alt={dish.name}
@@ -184,7 +188,7 @@ function DishCard({ dish, onAdd, added }) {
           <p className="text-white font-black text-sm leading-tight">{dish.name}</p>
           <p className="text-white/65 text-[11px] mt-0.5 truncate">{dish.restaurant}</p>
         </div>
-      </div>
+      </button>
 
       {/* Card body */}
       <div className="flex flex-col gap-2 p-3" style={{ flex: 1 }}>
@@ -329,6 +333,37 @@ export function PlannerScreen() {
       });
     } catch {
       dispatch({ type: 'ADD_CHAT_MESSAGE', payload: { role: 'bot', text: 'Something went wrong — try again!', id: Date.now() } });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDishSelect = async (dish) => {
+    // Show the user's "tap" as a message, then reply with similar dishes + context
+    const userText = `Tell me more about ${dish.name}`;
+    dispatch({ type: 'ADD_CHAT_MESSAGE', payload: { role: 'user', text: userText, id: Date.now() } });
+    setLoading(true);
+    try {
+      await new Promise((r) => setTimeout(r, 500 + Math.random() * 300));
+      // Find similar dishes by cuisine, excluding the one already shown
+      const similar = MOCK_DISHES.filter(
+        (d) => d.cuisine === dish.cuisine && d.id !== dish.id &&
+          (state.user.foodPref === 'veg' ? d.veg : true)
+      ).slice(0, 2);
+      const leftAfter = todayRemaining - dish.price;
+      const budgetNote = leftAfter >= 0
+        ? `It fits your budget — you'd have ${formatRupees(leftAfter)} left today.`
+        : `It's ${formatRupees(Math.abs(leftAfter))} over your remaining budget.`;
+      const replyText = `${dish.name} from ${dish.restaurant} is rated ★${dish.rating} and arrives in ${dish.eta}. ${budgetNote}${similar.length ? " Here are similar options too:" : ""}`;
+      dispatch({
+        type: 'ADD_CHAT_MESSAGE',
+        payload: {
+          role: 'bot',
+          text: replyText,
+          dishes: [dish, ...similar],
+          id: Date.now(),
+        },
+      });
     } finally {
       setLoading(false);
     }
@@ -501,6 +536,7 @@ export function PlannerScreen() {
                       key={dish.id}
                       dish={dish}
                       onAdd={handleAddToCart}
+                      onSelect={handleDishSelect}
                       added={addedIds.has(dish.id)}
                     />
                   ))}

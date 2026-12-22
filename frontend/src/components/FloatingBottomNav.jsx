@@ -1,8 +1,9 @@
-import { Home, Compass, Wallet, User } from 'lucide-react';
+import { Home, ShoppingBag, Compass, Wallet, User } from 'lucide-react';
 import { useApp } from '../context/AppContext.jsx';
 
 const TABS = [
   { id: 'home',    label: 'Home',    Icon: Home },
+  { id: 'planner', label: 'Order',   Icon: ShoppingBag },
   { id: 'explore', label: 'Explore', Icon: Compass },
   { id: 'wallet',  label: 'Wallet',  Icon: Wallet },
   { id: 'profile', label: 'Me',      Icon: User },
