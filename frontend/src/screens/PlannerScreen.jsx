@@ -534,7 +534,7 @@ export function PlannerScreen() {
 
               {/* Dish carousel */}
               {msg.dishes?.length > 0 && (
-                <div className="flex gap-3 overflow-x-auto rw-no-scroll pb-3 pr-4 pt-1 w-full max-w-[min(100%,580px)]" style={{ WebkitOverflowScrolling: 'touch' }}>
+                <div className="flex gap-3 overflow-x-auto rw-no-scroll pb-3 pr-4 pt-1 w-full max-w-[min(100vw,100%)]" style={{ WebkitOverflowScrolling: 'touch', marginLeft: '-16px', paddingLeft: '16px', width: 'calc(100% + 32px)' }}>
                   {msg.dishes.map((dish) => (
                     <DishCard
                       key={dish.id}
