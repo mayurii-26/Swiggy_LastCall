@@ -158,13 +158,13 @@ function DishCard({ dish, onAdd, onSelect, added }) {
   return (
     <div
       className="shrink-0 glass-white rw-lift"
-      style={{ width: 192, borderRadius: 24, overflow: 'hidden', border: 'none', display: 'flex', flexDirection: 'column' }}
+      style={{ width: 192, minHeight: 280, borderRadius: 24, overflow: 'visible', border: 'none', display: 'flex', flexDirection: 'column', boxShadow: '0 4px 20px rgba(0,0,0,.10)' }}
     >
       {/* Full-bleed photo — 160px tall — clicking opens chat about this dish */}
       <button
         onClick={() => onSelect(dish)}
         className="relative shrink-0 w-full text-left"
-        style={{ height: 160, display: 'block', background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}
+        style={{ height: 160, borderRadius: '24px 24px 0 0', overflow: 'hidden', display: 'block', background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}
         aria-label={`Tell me more about ${dish.name}`}
       >
         <img
@@ -206,7 +206,7 @@ function DishCard({ dish, onAdd, onSelect, added }) {
       </button>
 
       {/* Card body */}
-      <div className="flex flex-col gap-2 p-3" style={{ flex: 1 }}>
+      <div className="flex flex-col gap-2 p-3" style={{ flex: 1, minHeight: 110, borderRadius: '0 0 24px 24px', background: 'white' }}>
         {/* ETA row */}
         <div className="flex items-center gap-1 text-[11px]" style={{ color: '#9B9B9B' }}>
           <Clock size={11} strokeWidth={2.5} />
@@ -534,7 +534,7 @@ export function PlannerScreen() {
 
               {/* Dish carousel */}
               {msg.dishes?.length > 0 && (
-                <div className="flex gap-3 overflow-x-auto rw-no-scroll pb-2 pr-4 w-full max-w-[min(100%,580px)]">
+                <div className="flex gap-3 overflow-x-auto rw-no-scroll pb-3 pr-4 pt-1 w-full max-w-[min(100%,580px)]" style={{ WebkitOverflowScrolling: 'touch' }}>
                   {msg.dishes.map((dish) => (
                     <DishCard
                       key={dish.id}
